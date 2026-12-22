@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CF-Device 15-Model Rugged Vehicle Terminal Selector (V2.3 Public Specs)</title>
+  <meta name="description" content="Interactive V2.3 hardware comparison matrix for 14 CF-Device rugged vehicle-mount tablets (7 to 12.1 inch) and the fanless TANK V2 in-vehicle box PC.">
+  <meta name="robots" content="index, follow">
+  <style>
+    :root { --bg:#f4f7fa; --card:#ffffff; --ink:#152230; --muted:#526375; --brand:#0d5ea6; --line:#d8e1ea; --accent:#e8f1fa; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--ink); line-height:1.55; }
+    .wrap { max-width:1200px; margin:0 auto; padding:24px 16px 48px; }
+    header { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:24px; margin-bottom:20px; }
+    h1 { margin:0 0 8px; font-size:26px; line-height:1.25; }
+    .lead { margin:0 0 16px; color:var(--muted); max-width:860px; }
+    .cat-links { display:flex; flex-wrap:wrap; gap:10px; }
+    .cat-links a { display:inline-block; padding:8px 14px; border-radius:8px; background:var(--accent); color:var(--brand); text-decoration:none; font-weight:600; font-size:14px; border:1px solid #c3d8ee; }
+    .cat-links a:hover { background:#d6e7f7; }
+    .controls { display:flex; flex-wrap:wrap; gap:12px; background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px; margin-bottom:16px; align-items:end; }
+    .ctrl { display:flex; flex-direction:column; gap:4px; min-width:150px; flex:1 1 160px; }
+    .ctrl label { font-size:12px; font-weight:600; color:var(--muted); text-transform:uppercase; letter-spacing:.03em; }
+    select, input[type="search"] { padding:8px 10px; border:1px solid var(--line); border-radius:8px; font-size:14px; background:#fff; color:var(--ink); width:100%; }
+    button { padding:9px 14px; border:1px solid var(--line); border-radius:8px; background:#fff; color:var(--ink); font-size:14px; cursor:pointer; font-weight:600; }
+    button:hover { background:var(--accent); }
+    .count { font-size:13px; color:var(--muted); margin:0 0 8px 4px; }
+    .table-wrap { background:var(--card); border:1px solid var(--line); border-radius:12px; overflow-x:auto; -webkit-overflow-scrolling:touch; }
+    table { width:100%; border-collapse:collapse; min-width:920px; font-size:13.5px; }
+    th, td { padding:10px 12px; text-align:left; border-bottom:1px solid var(--line); vertical-align:top; }
+    th { background:#eef3f8; font-weight:700; color:#1c2d40; position:sticky; top:0; }
+    tr:last-child td { border-bottom:none; }
+    tr:hover td { background:#f9fbfd; }
+    td a { color:var(--brand); font-weight:700; text-decoration:none; }
+    td a:hover { text-decoration:underline; }
+    .badge { display:inline-block; font-size:11.5px; padding:2px 7px; border-radius:999px; background:#e8f5ec; color:#166534; font-weight:600; }
+    .notes { margin-top:20px; background:var(--card); border:1px solid var(--line); border-radius:12px; padding:18px 20px; font-size:13.5px; color:var(--muted); }
+    .notes h2 { margin:0 0 8px; font-size:16px; color:var(--ink); }
+    .notes ul { margin:0; padding-left:18px; }
+    footer { margin-top:20px; font-size:13px; color:var(--muted); text-align:center; }
+    footer a { color:var(--brand); text-decoration:none; }
+    @media (max-width:640px) {
+      h1 { font-size:21px; }
+      header { padding:18px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>CF-Device 15-Model Rugged Vehicle Terminal Selector</h1>
+      <p class="lead">
+        Interactive V2.3 public datasheet matrix covering 14 rugged vehicle-mount tablets (7&Prime;&ndash;12.1&Prime; VCM series) and the fanless, screenless TANK V2 in-vehicle box PC built by <strong>CF-Device (Shenzhen CF INTECH Intelligent Technology Co., Ltd.)</strong> since 2018. Filter by screen size, operating system, sealing level, or CAN channels to shortlist hardware for commercial fleets, mining, agriculture, warehousing, and public transit.
+      </p>
+      <nav class="cat-links" aria-label="Primary Product Categories">
+        <a href="https://www.cf-device.com/products/">All Rugged Vehicle Tablets (Catalog)</a>
+        <a href="https://www.cf-device.com/10-inch-rugged-vehicle-tablet/">10-Inch Rugged Vehicle Tablets (7 Models)</a>
+        <a href="https://www.cf-device.com/12-inch-rugged-vehicle-tablet/">12-Inch Rugged Vehicle Tablets (3 Models)</a>
+        <a href="https://www.cf-device.com/ip67-waterproof-vehicle-tablet/">IP67 Waterproof Vehicle Tablets</a>
+        <a href="https://www.cf-device.com/">CF-Device Official Website</a>
+      </nav>
+    </header>
+
+    <section class="controls" aria-label="Filter Models">
+      <div class="ctrl">
+        <label for="f-size">Screen / Form</label>
+        <select id="f-size">
+          <option value="">All sizes &amp; form factors</option>
+          <option value="7">7.0" Compact Tablets</option>
+          <option value="8">8.0" Keyed Tablet</option>
+          <option value="10.1">10.1" Tablets (7 Models)</option>
+          <option value="12.1">12.1" Tablets (3 Models)</option>
+          <option value="box">Screenless Box PC (TANK V2)</option>
+        </select>
+      </div>
+      <div class="ctrl">
+        <label for="f-os">Operating System</label>
+        <select id="f-os">
+          <option value="">All OS options</option>
+          <option value="linux">Debian-based Linux supported</option>
+          <option value="android14">Android 14.0 supported</option>
+          <option value="android9only">Android 9.0 only</option>
+        </select>
+      </div>
+      <div class="ctrl">
+        <label for="f-ip">Sealing Construction</label>
+        <select id="f-ip">
+          <option value="">All enclosure ratings</option>
+          <option value="ip67">IP67-grade sealing construction</option>
+          <option value="ip65">IP65 rated</option>
+        </select>
+      </div>
+      <div class="ctrl">
+        <label for="f-q">Keyword Search</label>
+        <input id="f-q" type="search" placeholder="e.g. CAN FD, 8x AHD, M12...">
+      </div>
+      <button type="button" id="f-reset">Reset</button>
+    </section>
+
+    <p class="count" id="result-count">Showing 15 of 15 models</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Model</th>
+            <th>Size / Form</th>
+            <th>Brightness</th>
+            <th>OS Options (Single per Unit)</th>
+            <th>CAN Bus</th>
+            <th>Camera Inputs</th>
+            <th>Power (DC)</th>
+            <th>Enclosure (V2.3)</th>
+            <th>Weight</th>
+          </tr>
+        </thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+
+    <section class="notes">
+      <h2>Shared Engineering &amp; B2B Procurement Notes</h2>
+      <ul>
+        <li><strong>Battery-free vehicle power:</strong> Models run directly on 5&ndash;36V or 9&ndash;36V DC vehicle rails without an internal Li-ion battery (TANK V2 offers optional external UPS). Electric forklifts operating on 36&ndash;80V traction packs require an external isolated DC-DC converter.</li>
+        <li><strong>Environmental baseline:</strong> Rated &minus;30&deg;C to +70&deg;C operating temperature with sealed automotive connectors (TE AMPSEAL 26-Pin, Deutsch, or M12 depending on model).</li>
+        <li><strong>B2B terms:</strong> MOQ 1 unit &middot; Standard lead time 3&ndash;4 weeks ex-factory &middot; 12-month hardware warranty &middot; Request pricing and OEM/ODM options via <a href="https://www.cf-device.com/contact/">CF-Device Contact</a> or <code>service@cf-device.com</code>.</li>
+        <li><strong>Open CSV dataset:</strong> Also archived on <a href="https://github.com/cf-device/vcm-hardware-specs">GitHub (cf-device/vcm-hardware-specs)</a>.</li>
+      </ul>
+    </section>
+
+    <footer>
+      &copy; CF-Device &mdash; Brand of Shenzhen CF INTECH Intelligent Technology Co., Ltd. (building rugged vehicle terminals since 2018) &middot; <a href="https://www.cf-device.com/">www.cf-device.com</a>
+    </footer>
+  </div>
+
+  <script>
+    const MODELS = [
+      { name:"VCM M12", url:"https://www.cf-device.com/product/vcm-m12/", size:"10.1", sizeLabel:'10.1" (1280×800)', bright:"750 cd/m²", os:"Android 14.0 / Debian Linux 5.4.254", osTags:"linux android14", can:"2× CAN", cam:"Up to 8× AHD (720p/1080p)", pwr:"5–36V DC (power-loss backup)", ip:"IP65", ipTag:"ip65", wt:"1.30 kg" },
+      { name:"VCM M10", url:"https://www.cf-device.com/product/vcm-m10/", size:"10.1", sizeLabel:'10.1" (1280×800)', bright:"750+ cd/m²", os:"Android 14.0 / Debian Linux 6.1", osTags:"linux android14", can:"2× CAN", cam:"Up to 8× AHD (720p/1080p)", pwr:"9–36V DC (delayed power-off)", ip:"IP65", ipTag:"ip65", wt:"1.30 kg" },
+      { name:"VCM V12 PRO", url:"https://www.cf-device.com/product/vcm-v12-pro/", size:"12.1", sizeLabel:'12.1" (1280×800)', bright:"750+ cd/m²", os:"Android 11.0 / Debian Linux 5.10", osTags:"linux", can:"4× SocketCAN (concurrent w/ GbE)", cam:"Up to 8× AHD 720p / 6× 1080p", pwr:"5–36V DC", ip:"IP65 (IP67-grade sealing)", ipTag:"ip67", wt:"1.73 kg" },
+      { name:"VCM V12-2", url:"https://www.cf-device.com/product/vcm-v12-2/", size:"12.1", sizeLabel:'12.1" (1280×800)', bright:"750+ cd/m²", os:"Android 11.0 / Debian Linux 5.10", osTags:"linux", can:"3× CAN (2× 2.0B + 1× CAN FD)", cam:"4× AHD 720p / 2× 1080p", pwr:"5–36V DC", ip:"IP65 (IP67-grade sealing)", ipTag:"ip67", wt:"1.75 kg" },
+      { name:"VCM V12", url:"https://www.cf-device.com/product/vcm-v12/", size:"12.1", sizeLabel:'12.1" (1024×768)', bright:"750 cd/m²", os:"Android 9.0 only", osTags:"android9only", can:"1–2× CAN", cam:"4× AHD 720p / 2× 1080p", pwr:"9–36V DC (supercapacitor)", ip:"IP65", ipTag:"ip65", wt:"2.85 kg" },
+      { name:"VCM V10-2", url:"https://www.cf-device.com/product/vcm-v10-2/", size:"10.1", sizeLabel:'10.1" (1280×800)', bright:"750+ cd/m²", os:"Android 11.0 / Debian Linux 5.10", osTags:"linux", can:"2× CAN std + 1× opt (muxed w/ RS485)", cam:"4× AHD 1080p / 720p", pwr:"9–36V DC", ip:"IP65 (IP67-grade sealing)", ipTag:"ip67", wt:"0.99 kg" },
+      { name:"VCM V10 PRO", url:"https://www.cf-device.com/product/vcm-v10-pro/", size:"10.1", sizeLabel:'10.1" (1024×600)', bright:"750 cd/m²", os:"Android 9.0 only", osTags:"android9only", can:"1–2× CAN", cam:"4× AHD 720p / 2× 1080p", pwr:"9–36V DC", ip:"IP65", ipTag:"ip65", wt:"1.50 kg" },
+      { name:"VCM V8 PRO", url:"https://www.cf-device.com/product/vcm-v8-pro/", size:"8", sizeLabel:'8.0" (1280×720, 9 keys)', bright:"750 cd/m²", os:"Android 9.0 only", osTags:"android9only", can:"1× CAN", cam:"2× AHD 720p / 1080p", pwr:"9–36V DC", ip:"IP65", ipTag:"ip65", wt:"1.36 kg" },
+      { name:"VCM V7-2", url:"https://www.cf-device.com/product/vcm-v7-2/", size:"7", sizeLabel:'7.0" (1024×600)', bright:"750 cd/m²", os:"Android 11.0 / Debian Linux 5.10", osTags:"linux", can:"3× CAN (2× 2.0B + 1× CAN FD)", cam:"4× AHD 720p / 2× 1080p", pwr:"5–36V DC", ip:"IP65 (IP67-grade sealing)", ipTag:"ip67", wt:"0.685 kg" },
+      { name:"VCM V7 PRO", url:"https://www.cf-device.com/product/vcm-v7-pro/", size:"7", sizeLabel:'7.0" (1024×600)', bright:"750 cd/m²", os:"Android 9.0 only", osTags:"android9only", can:"2× CAN", cam:"2× AHD 720p", pwr:"9–36V DC (supercapacitor)", ip:"IP65", ipTag:"ip65", wt:"0.70 kg" },
+      { name:"VCM S7", url:"https://www.cf-device.com/product/vcm-s7/", size:"7", sizeLabel:'7.0" (1024×600)', bright:"750 cd/m²", os:"Android 6.0.1 / Debian Linux 3.10", osTags:"linux", can:"2× CAN", cam:"2× CVBS", pwr:"9–36V DC", ip:"IP65", ipTag:"ip65", wt:"0.70 kg" },
+      { name:"VCM S10-2", url:"https://www.cf-device.com/product/vcm-s10-2/", size:"10.1", sizeLabel:'10.1" (1024×600)', bright:"750 cd/m²", os:"Android 6.0.1 / Debian Linux 3.10", osTags:"linux", can:"1–2× CAN", cam:"2–4× CVBS", pwr:"5–36V DC", ip:"IP65", ipTag:"ip65", wt:"1.50 kg" },
+      { name:"VCM S10-2 PRO", url:"https://www.cf-device.com/product/vcm-s10-2-pro/", size:"10.1", sizeLabel:'10.1" (1024×600)', bright:"750 cd/m²", os:"Android 11.0 / Debian Linux 5.10", osTags:"linux", can:"Up to 4× CAN (4th muxed w/ 100M Eth)", cam:"Up to 8× AHD", pwr:"5–36V DC", ip:"IP65", ipTag:"ip65", wt:"1.50 kg" },
+      { name:"VCM S10-2 PLUS", url:"https://www.cf-device.com/product/vcm-s10-2-plus/", size:"10.1", sizeLabel:'10.1" (1280×800)', bright:"750 cd/m²", os:"Android 11.0 / Debian Linux 5.10", osTags:"linux", can:"Up to 4× CAN (muxed w/ 100M Eth)", cam:"Up to 8× AHD", pwr:"5–36V DC", ip:"IP65", ipTag:"ip65", wt:"1.50 kg" },
+      { name:"TANK V2", url:"https://www.cf-device.com/product/tank-v2/", size:"box", sizeLabel:"Screenless Box PC (M12 FPD-Link; opt HDMI)", bright:"External", os:"Android 11.0 / Debian Linux 5.10", osTags:"linux", can:"4× CAN (2× 2.0B + 2× CAN FD)", cam:"4× AHD 720p / 2× 1080p", pwr:"9–36V DC (opt ext UPS)", ip:"IP65 (IP67-grade sealing)", ipTag:"ip67", wt:"0.69 kg" }
+    ];
+    const rowsEl = document.getElementById("rows");
+    const countEl = document.getElementById("result-count");
+    const fSize = document.getElementById("f-size");
+    const fOs = document.getElementById("f-os");
+    const fIp = document.getElementById("f-ip");
+    const fQ = document.getElementById("f-q");
+
+    function render() {
+      const sz = fSize.value, os = fOs.value, ip = fIp.value, q = fQ.value.trim().toLowerCase();
+      const filtered = MODELS.filter(m => {
+        if (sz && m.size !== sz) return false;
+        if (os && !m.osTags.includes(os)) return false;
+        if (ip && m.ipTag !== ip) return false;
+        if (q && !(m.name + " " + m.sizeLabel + " " + m.os + " " + m.can + " " + m.cam + " " + m.pwr + " " + m.ip).toLowerCase().includes(q)) return false;
+        return true;
+      });
+      countEl.textContent = `Showing ${filtered.length} of ${MODELS.length} models`;
+      rowsEl.innerHTML = filtered.map(m => `
+        <tr>
+          <td><a href="${m.url}">${m.name}</a></td>
+          <td>${m.sizeLabel}</td>
+          <td>${m.bright}</td>
+          <td>${m.os}</td>
+          <td>${m.can}</td>
+          <td>${m.cam}</td>
+          <td>${m.pwr}</td>
+          <td>${m.ipTag === "ip67" ? '<span class="badge">' + m.ip + '</span>' : m.ip}</td>
+          <td>${m.wt}</td>
+        </tr>
+      `).join("");
+    }
+    [fSize, fOs, fIp].forEach(el => el.addEventListener("change", render));
+    fQ.addEventListener("input", render);
+    document.getElementById("f-reset").addEventListener("click", () => {
+      fSize.value = ""; fOs.value = ""; fIp.value = ""; fQ.value = ""; render();
+    });
+    render();
+  </script>
+</body>
+</html>
